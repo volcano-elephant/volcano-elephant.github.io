@@ -1,10 +1,10 @@
 # Volcano Elephant
 
-Free browser games. Play them at **https://volcanoelephant.github.io**
+Free browser games. Play them at **https://volcano-elephant.github.io**
 
 ## Add a game
 
-1. Open the [upload page](https://github.com/volcanoelephant/volcanoelephant.github.io/upload/main/games).
+1. Open the [upload page](https://github.com/volcano-elephant/volcano-elephant.github.io/upload/main/games).
 2. Drag your game in. It can be one `.html` file, or a folder with an `index.html` in it.
 3. Press the green **Commit changes** button.
 
