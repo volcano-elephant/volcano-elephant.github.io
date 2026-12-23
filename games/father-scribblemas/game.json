@@ -1,0 +1,19 @@
+{
+  "title": "Father Scribblemas",
+  "tagline": "Draw Father Christmas, then sneak him down the chimney",
+  "description": "Father Scribblemas is a free Christmas drawing game you play in your browser. Draw your own Father Christmas, watch him come to life, then sneak him through eight sleeping houses.",
+  "about": [
+    "Draw Father Christmas any way you like. Your drawing gets up and walks. Guide him down the chimney and leave the presents under the tree, but do not wake anyone.",
+    "You can draw things to help him too: candy cane bridges, soft snow, bouncy jelly, treats and balloons. There are eight houses, from Snowdrop Cottage to The Last House."
+  ],
+  "controls": [
+    ["Walk", "Left and right arrow keys, or A and D"],
+    ["Jump", "Up arrow, W or Space"],
+    ["Draw", "Mouse or finger"],
+    ["Change crayon", "Number keys 1 to 5"],
+    ["Rub out", "E"],
+    ["Get a hint", "H"]
+  ],
+  "tags": ["Christmas", "Drawing", "Platform"],
+  "date": "2026-12-23"
+}

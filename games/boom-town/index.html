@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Boom Town</title>
+<meta name="claude:search" content="A realistic 3D construction and demolition game. Stack snap-together rooms with a tower crane, up to 100 floors, then place explosive charges and watch the building lean, snap and collapse with structural physics, dust and rubble. City building site in sunlight, picture buttons, slow motion and replay. Building simulator, demolition simulator, sandbox, physics toy.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1d2b33;--card:#fbfaf6;--or:#ff6b1a;--red:#e0241b;--sh:0 6px 0 rgba(20,30,36,.28),0 14px 30px rgba(10,20,28,.35)}
+*{box-sizing:border-box;min-width:0;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#9fbdd4;font:17px/1.3 "Lilita One","Trebuchet MS",system-ui,sans-serif;color:var(--ink);touch-action:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:none}
+button:focus-visible{outline:4px solid #1f9bff;outline-offset:3px}
+svg{display:block;pointer-events:none}
+.r{width:58px;height:58px;border-radius:50%;background:var(--card);box-shadow:var(--sh);display:grid;place-items:center;transition:transform .12s}
+.r:hover{transform:translateY(-2px)}.r:active{transform:translateY(4px) scale(.96)}.r svg{width:32px;height:32px}.r[aria-pressed=true]{background:var(--or);color:#fff}.r:disabled{opacity:.4}
+.bar{position:fixed;display:flex;gap:12px;align-items:center;transition:transform .45s cubic-bezier(.3,1.4,.5,1),opacity .3s}
+#tl{left:18px;top:18px}#tr{right:18px;top:18px}#cam{right:18px;bottom:158px;flex-direction:column}
+#tray{left:50%;bottom:20px;transform:translateX(-50%);background:var(--card);border-radius:26px;padding:10px;gap:8px;box-shadow:var(--sh);max-width:calc(100vw - 170px);overflow-x:auto;scrollbar-width:none}
+.t{flex:none;width:84px;height:84px;border-radius:18px;overflow:hidden;position:relative;background:#c9dbe5;display:grid;place-items:center;transition:transform .15s}
+.t canvas{width:100%;height:100%;display:block;pointer-events:none}.t:hover{transform:translateY(-3px)}
+.t[aria-pressed=true]{box-shadow:0 0 0 5px var(--or);transform:translateY(-5px) scale(1.05);z-index:1}.t svg{width:50px;height:50px}
+#go{position:fixed;right:20px;bottom:22px;width:118px;height:118px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#ff7a5c,var(--red) 58%,#a5140e);box-shadow:0 0 0 9px #f6c51c,0 0 0 12px #26313a,0 14px 26px rgba(0,0,0,.45),inset 0 -8px 14px rgba(90,0,0,.5);color:#fff;display:grid;place-items:center;transition:transform .1s}
+#go:active{transform:translateY(5px) scale(.95)}#go svg{width:62px;height:62px}#go:disabled{filter:saturate(.25) brightness(.9)}
+body.bomb #go:not(:disabled){animation:pu 1s infinite}@keyframes pu{50%{transform:scale(1.06)}}
+#back{position:fixed;left:20px;bottom:30px;width:92px;height:92px;border-radius:26px;background:#ffc928;box-shadow:var(--sh);display:none;place-items:center}#back svg{width:58px;height:58px}
+#grow{position:fixed;left:0;top:0;display:none;flex-direction:column;align-items:center;gap:6px;will-change:transform;pointer-events:none}
+#grow>*{pointer-events:auto}#up{width:76px;height:76px;border-radius:24px;background:var(--or);color:#fff;box-shadow:0 6px 0 #b9420a,0 12px 22px rgba(0,0,0,.35);display:grid;place-items:center}#up:active{transform:translateY(5px);box-shadow:0 1px 0 #b9420a}#up svg{width:46px;height:46px}
+#cnt{background:var(--ink);color:#fff;border-radius:999px;padding:3px 14px;font-size:22px;font-variant-numeric:tabular-nums;pointer-events:none}#dn{width:46px;height:40px;border-radius:14px;background:var(--card);display:grid;place-items:center;box-shadow:0 4px 0 rgba(20,30,36,.3)}#dn svg{width:26px;height:26px}
+#grow.no #up{animation:sk .3s;background:#8a969c}@keyframes sk{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+#num{position:fixed;inset:0;display:none;place-items:center;font-size:min(46vh,46vw);color:#fff;text-shadow:0 10px 0 rgba(160,20,10,.9),0 24px 60px rgba(0,0,0,.6);pointer-events:none}#num.s{display:grid;animation:zz .8s both}@keyframes zz{0%{transform:scale(1.7);opacity:0}25%{transform:scale(1);opacity:1}100%{transform:scale(.85);opacity:0}}
+#gal{position:fixed;inset:0;display:none;place-items:center;background:rgba(16,28,36,.45)}#gal.s{display:grid}#gal div{display:grid;grid-template-columns:repeat(3,minmax(0,190px));gap:16px;background:var(--card);padding:18px;border-radius:30px;box-shadow:var(--sh);max-width:94vw;max-height:88vh;overflow:auto}
+#gal button{border-radius:20px;overflow:hidden;aspect-ratio:1;background:#c9dbe5;transition:transform .15s}#gal button:hover{transform:scale(1.04)}#gal canvas{width:100%;height:100%;display:block}
+#end{left:50%;bottom:26px;transform:translateX(-50%) translateY(200px);gap:18px;opacity:0;pointer-events:none}#end.s{transform:translateX(-50%);opacity:1;pointer-events:auto}#end .r{width:86px;height:86px}#end .r svg{width:50px;height:50px}
+#pc{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;font-size:29px;background:radial-gradient(var(--card) 60%,transparent 61%),conic-gradient(var(--red) var(--p,0%),#c9d3d8 0);box-shadow:var(--sh)}
+#slow{position:fixed;right:20px;bottom:26px;width:92px;height:92px;display:none}#slow svg{width:56px;height:56px}
+#hint{position:fixed;left:0;top:0;width:64px;height:64px;pointer-events:none;opacity:0;transition:opacity .4s;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45))}#hint.s{opacity:1}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:#ffc928;transition:opacity .6s;z-index:9}#load div{text-align:center}#load h1{font-size:clamp(48px,11vw,104px);line-height:.92;margin:0 0 26px;font-weight:400}#load p{margin:14px 0 0}
+#bw{width:min(420px,76vw);height:26px;border:5px solid var(--ink);border-radius:20px;margin:auto;overflow:hidden}#bb{height:100%;width:3%;background:repeating-linear-gradient(-45deg,var(--ink) 0 16px,var(--or) 16px 32px)}
+body:not(.build) .b{display:none!important}body:not(.bomb) .d{display:none!important}body.run #tray,body.done #tray,body.run #go,body.done #go,body.run .bd,body.done .bd{display:none}body.bomb #back,body.run #slow,body.run #back{display:grid}
+@media(max-width:820px),(max-height:560px){.t{width:62px;height:62px;border-radius:14px}#tray{max-width:calc(100vw - 116px);left:10px;transform:none;bottom:12px;padding:7px}#go{width:80px;height:80px;right:14px;bottom:16px}#go svg{width:42px;height:42px}.r{width:48px;height:48px}.r svg{width:26px;height:26px}#cam{bottom:118px;right:14px;gap:9px}.bar{gap:9px}#back{width:62px;height:62px;border-radius:18px;bottom:104px;left:12px}#back svg{width:40px;height:40px}#slow{width:70px;height:70px}#end .r{width:66px;height:66px}#end .r svg{width:38px;height:38px}#pc{width:82px;height:82px;font-size:23px}#end{gap:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js"}}</script>
+</head>
+<body class="build">
+<div id="load"><div><h1>Boom<br>Town</h1><div id="bw"><div id="bb"></div></div><p id="msg"></p></div></div>
+<canvas id="c" tabindex="0" aria-label="Building site"></canvas>
+<div class="bar" id="tl"><button class="r bd b" id="undo" aria-label="Undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4 3 9l5 5M3 9h11a6 6 0 0 1 0 12h-3"/></svg></button><button class="r bd b" id="pre" aria-label="Ready-made buildings"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 21V9h5V3h8v9h5v9zM10 6v2h1.5V6zm2.500 0v2H14V6zM10 10v2h1.500v-2zm2.500 0v2H14v-2zM5 12v2h1.500v-2zm0 4v2h1.500v-2zm12-1v2h1.500v-2z"/></svg></button><button class="r bd b" id="trash" aria-label="Clear the site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></svg></button></div>
+<div class="bar" id="tr"><button class="r" id="snd" aria-label="Sound" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path id="w" d="M16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/></svg></button></div>
+<div class="bar" id="cam"><button class="r d" id="xray" aria-label="See the load" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3.200" fill="currentColor"/></svg></button><button class="r" id="rl" aria-label="Turn left"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v5h5M4.500 10A8 8 0 1 1 5 16"/></svg></button><button class="r" id="rr" aria-label="Turn right"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v5h-5M19.500 10A8 8 0 1 0 19 16"/></svg></button></div>
+<div class="bar" id="tray"></div>
+<button id="back" aria-label="Back to building"><svg viewBox="0 0 48 48" fill="none" stroke="#1d2b33" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 44V8M8 44h12M4 14h38M14 6l22 8M14 6 5 14M34 14v12"/><path d="M28 26h12v9H28z" fill="#ff6b1a"/></svg></button>
+<button id="go" aria-label="Demolition"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" id="goi"></svg></button>
+<button id="slow" class="r" aria-label="Slow motion" aria-pressed="false"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round"><path d="M8 31a13 13 0 0 1 26 0z" fill="currentColor" fill-opacity=".25"/><path d="M34 29c3 0 4-3 4-6a4 4 0 1 1 6 2c0 5-4 7-9 7M6 32h30M12 32v5M29 32v5M21 18v13M15 21l-2 10M27 21l2 10"/></svg></button>
+<div id="grow"><button id="up" aria-label="Add floors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 15 7-8 7 8"/></svg></button><div id="cnt">1</div><button id="dn" aria-label="Remove a floor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 8 7-8"/></svg></button></div>
+<div class="bar" id="end"><button class="r" id="rep" aria-label="Watch again"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10v10h10M9 20a16 16 0 1 1-1 8"/><path d="m21 18 10 6-10 6z" fill="currentColor"/></svg></button><div id="pc">0%</div><button class="r" id="reb" aria-label="Rebuild it"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 44V8M8 44h12M4 14h38M14 6l22 8M14 6 5 14M34 14v12"/><path d="M28 26h12v9H28z" fill="#ff6b1a"/></svg></button></div>
+<div id="gal"><div></div></div><div id="num"></div>
+<svg id="hint" viewBox="0 0 48 48"><path d="M17 22V8a4 4 0 0 1 8 0v11l12 3c3 1 4 3 4 6l-3 12c-1 3-3 4-6 4H22c-2 0-4-1-5-3L8 29c-2-4 2-6 5-4z" fill="#fff" stroke="#1d2b33" stroke-width="3" stroke-linejoin="round"/></svg>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

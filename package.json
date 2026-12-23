@@ -1,0 +1,7 @@
+{
+  "name": "volcano-elephant",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node site/build.mjs" },
+  "dependencies": { "playwright": "1.57.0", "sharp": "^0.34.0" }
+}

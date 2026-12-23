@@ -1,0 +1,81 @@
+@font-face{font-family:"Bagel Fat One";src:url(fonts/bagel-fat-one.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Gabarito;src:url(fonts/gabarito.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{--sky:#ffc42e;--rock:#2d1238;--ledge:#43204f;--lava:#ff4d2e;--mist:#f6e6ff;--dim:#cdb2da;--hide:#9db0ff;--pad:clamp(16px,4vw,56px);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--rock);color:var(--mist);font:500 18px/1.55 Gabarito,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Bagel Fat One",Gabarito,sans-serif;font-weight:400;line-height:1;margin:0;text-wrap:balance}
+p{margin:0}img,svg{display:block;max-width:none}img{max-width:100%;height:auto}
+a{color:inherit}ul{list-style:none;margin:0;padding:0}
+:focus-visible{outline:4px solid var(--hide);outline-offset:4px;border-radius:8px}
+.skip{position:absolute;left:12px;top:-80px;z-index:9;background:#fff;color:var(--rock);padding:12px 18px;border-radius:10px}.skip:focus{top:12px}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px var(--pad);position:relative;z-index:3}
+.mark{display:flex;align-items:center;gap:12px;text-decoration:none;font:400 22px/1 "Bagel Fat One",sans-serif;color:var(--sky)}
+.mark img{border-radius:10px}
+.coffee{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:8px 18px;border-radius:12px;background:var(--mist);color:var(--rock);font-weight:700;font-size:17px;line-height:1.1;text-decoration:none;white-space:nowrap}
+.coffee:hover{background:#fff}
+.go{display:inline-block;padding:18px 30px 19px;border-radius:16px;background:var(--lava);color:#fff;font:400 24px/1.1 "Bagel Fat One",sans-serif;text-decoration:none;box-shadow:0 6px 0 #b3260d}
+.go:hover{background:#ff5f42}.go:active{transform:translateY(4px);box-shadow:0 2px 0 #b3260d}
+
+.home .top{position:absolute;inset:0 0 auto}.home .coffee{background:var(--rock);color:#fff}.home .coffee:hover{background:var(--ledge)}
+.home footer .coffee{background:var(--mist);color:var(--rock)}.home .mark img{visibility:hidden}
+.hero{position:relative;height:clamp(600px,88vh,820px);background:var(--sky);color:var(--rock);overflow:hidden}
+.words{position:absolute;z-index:2;left:var(--pad);top:clamp(92px,15vh,150px);width:min(46vw,680px)}
+.words h1{font-size:clamp(64px,9.6vw,152px);line-height:.88;margin-left:-.03em}
+.words p{font-size:clamp(19px,1.700vw,24px);font-weight:600;line-height:1.35;margin:34px 0 28px;max-width:24em}
+.volcano{overflow:visible;position:absolute;bottom:min(-1px,calc(88vh - 770px));left:calc(72% - 900px);transform-origin:50% 100%}
+.bobby{cursor:pointer}.ear{transform-box:fill-box}.ear.l{transform-origin:100% 40%}.ear.r{transform-origin:0 40%}.eyes{transform-box:fill-box;transform-origin:50% 50%}
+@media(prefers-reduced-motion:no-preference){
+.eyes{animation:blink 5.500s infinite}
+.bobby:hover .ear.l,.puff .ear.l{animation:flap .28s ease-in-out infinite alternate}.bobby:hover .ear.r,.puff .ear.r{animation:flap2 .28s ease-in-out infinite alternate}
+.puff .volcano{animation:shake .09s linear 8 alternate}
+}
+@keyframes blink{0%,95%,100%{transform:none}97.500%{transform:scaleY(.08)}}
+@keyframes flap{to{transform:rotate(9deg)}}@keyframes flap2{to{transform:rotate(-9deg)}}@keyframes shake{to{translate:5px 3px}}
+.pop{position:fixed;z-index:20;left:0;top:0;border-radius:20px;overflow:hidden;box-shadow:0 0 0 8px var(--lava);pointer-events:none}.pop img{width:100%;height:100%;object-fit:cover}
+.blob{position:fixed;z-index:19;left:0;top:0;border-radius:50%;background:var(--lava);pointer-events:none}
+
+main{max-width:1240px;margin:0 auto;padding:clamp(36px,6vw,72px) var(--pad) 72px}
+main h2{font-size:clamp(30px,4vw,46px);color:var(--sky)}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:clamp(28px,3.600vw,44px);margin-top:32px}
+.games.n3,.games.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card a{display:block;text-decoration:none;border-radius:18px}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;background:var(--ledge)}
+.card a:hover img{box-shadow:0 0 0 6px var(--lava)}
+.card h3{font-size:28px;margin:18px 0 6px;color:#fff}.card p{color:var(--dim);line-height:1.4;max-width:36em}
+.card.big{grid-column:1/-1}.card.big a{display:grid;grid-template-columns:minmax(0,1.700fr) minmax(0,1fr);gap:clamp(24px,3.500vw,48px);align-items:center}
+.card.big h3{font-size:clamp(38px,5vw,64px);margin:0 0 14px;line-height:.95}.card.big p{font-size:21px}
+.card[hidden]{display:none}
+.find{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:24px;font-weight:700}.find input{flex:0 1 340px;height:52px;padding:0 18px;border:0;border-radius:12px;background:#fff;color:var(--rock);font:600 18px Gabarito,sans-serif}
+#none{margin-top:24px}
+
+.game main,.lost main{padding-top:20px;max-width:1172px}
+.intro{margin-bottom:26px}.intro h1{font-size:clamp(44px,7.500vw,92px);line-height:.92;color:var(--sky)}.intro p{font-size:clamp(19px,2.200vw,24px);margin-top:14px;max-width:34em}
+.stage{display:block;position:relative;border-radius:22px;overflow:hidden;background:#000}
+.stage img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.stage .go{position:absolute;left:50%;bottom:clamp(18px,5vw,56px);transform:translateX(-50%);font-size:clamp(21px,3vw,34px);white-space:nowrap}
+.stage:hover .go{background:#ff5f42}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(32px,6vw,88px);margin:clamp(36px,5vw,60px) 0}
+.facts h2{font-size:32px;margin-bottom:16px}.facts p+p{margin-top:14px}.small{color:var(--dim);font-size:16px}
+dl{margin:0}dl div{display:grid;grid-template-columns:9.500em minmax(0,1fr);gap:14px;padding:10px 0;border-top:2px solid var(--ledge)}dl div:first-child{border-top:0;padding-top:0}dt{font-weight:800;color:#fff}dd{margin:0}
+.share{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.share a,.share button{min-height:44px;padding:9px 18px;border:2px solid var(--dim);border-radius:12px;background:none;color:#fff;font:700 17px/1.2 Gabarito,sans-serif;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center}.share a:hover,.share button:hover{background:var(--ledge)}
+aside{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 32px;padding:26px clamp(20px,3vw,36px);margin-bottom:clamp(40px,6vw,72px);background:var(--sky);color:var(--rock);border-radius:22px;font-weight:600;font-size:20px;line-height:1.35}aside p{flex:1 1 300px}.loud{background:var(--rock);color:#fff}.loud:hover{background:var(--ledge)}
+footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;max-width:1240px;margin:0 auto;padding:28px var(--pad) 44px;border-top:2px solid var(--ledge);color:var(--dim)}footer a:not(.coffee){color:#fff}
+
+.theatre{position:fixed;inset:0;z-index:50;background:#000;display:flex;flex-direction:column}
+.theatre iframe{flex:1;width:100%;border:0;background:#000}
+.theatre nav{flex:none;display:flex;align-items:center;gap:6px;height:44px;padding:0 max(8px,env(safe-area-inset-right)) 0 max(8px,env(safe-area-inset-left));background:var(--rock)}
+.theatre nav b{flex:1;text-align:center;font:400 18px/1 "Bagel Fat One",sans-serif;color:var(--sky);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.theatre nav a,.theatre nav button{height:44px;padding:0 12px;border:0;background:none;color:#fff;font:700 16px/1 Gabarito,sans-serif;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;white-space:nowrap}.theatre nav a:hover,.theatre nav button:hover{background:var(--ledge)}
+.playing{overflow:hidden}
+
+@media(max-width:800px){
+body{font-size:17px}
+.hero{height:clamp(730px,calc(41vw + 590px),900px)}.words{width:auto;right:var(--pad);top:84px}.words h1{font-size:clamp(60px,20.500vw,120px)}.words p{margin:16px 0 20px}
+.volcano{left:calc(50% - 900px);bottom:-30px;transform:scale(.56)}
+.games.n3,.games.n2,.card.big a,.facts{grid-template-columns:minmax(0,1fr)}.card.big a{gap:18px}.card.big p{font-size:18px}.card.big h3{font-size:36px;margin-bottom:6px}
+dl div{grid-template-columns:7.500em minmax(0,1fr)}
+.theatre nav a{display:none}
+}
+@media(max-width:420px){.game .top .coffee,.lost .top .coffee{padding:8px 12px;font-size:15px}.mark{font-size:18px;gap:8px}.mark img{width:36px;height:36px}}

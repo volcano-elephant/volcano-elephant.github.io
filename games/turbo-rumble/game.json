@@ -1,0 +1,20 @@
+{
+  "title": "Turbo Rumble",
+  "tagline": "Smash cars, fly off giant ramps, meet an elephant",
+  "description": "Turbo Rumble is a free 3D car smashing game you play in your browser. Be the last car standing in the stadium, or drive off giant ramps on a volcano beach, a snowy mountain and the moon.",
+  "about": [
+    "Pick a car, pick a colour and start smashing. In Destruction Derby you must be the last car standing. Cars crunch up when they hit things, and every car has a life bar above it.",
+    "Free Roam gives you three huge worlds full of ramps, loops, rings and stars. Jump, flip and barrel roll as much as you like. An elephant called Bobby lives inside the volcano. See if you can find him."
+  ],
+  "controls": [
+    ["Drive", "Arrow keys, or W A S D"],
+    ["Jump", "Space. Press it again in the air to barrel roll"],
+    ["Turbo", "Shift"],
+    ["Flip", "Hold up or down in the air, and let go before you land"],
+    ["Pause", "P or Escape"],
+    ["Phone or tablet", "Buttons appear on the screen"],
+    ["Game controller", "Plug it in, then choose Controller in the menu"]
+  ],
+  "tags": ["Cars", "3D", "Driving"],
+  "date": "2026-12-22"
+}
