@@ -1,0 +1,21 @@
+{
+  "title": "Castle Creepstone",
+  "tagline": "Climb a haunted castle and win back the stolen Moon",
+  "description": "Castle Creepstone is a free retro platform game you play in your browser. Be a small wizard, cast spells at skeletons and floating pumpkins, and climb eight spooky floors.",
+  "about": [
+    "Count Gourdula, the vampire pumpkin, has stolen the Moon. He locked it at the top of his castle. You are one small wizard with a big hat, and there are eight floors to climb, from the dungeon to the top of the tower.",
+    "Learn fire, ice and zap spells. Ride a flying carpet, bounce on jelly and fly a broom through a storm. Two big bosses wait for you. Find all 24 moon pieces to win a golden hat."
+  ],
+  "controls": [
+    ["Walk", "Left and right arrow keys, or A and D"],
+    ["Jump", "Space. Press it again in the air to jump higher"],
+    ["Float", "Hold Space while you fall"],
+    ["Cast a spell", "X, or Shift"],
+    ["Big magic", "Hold X until you glow, then let go"],
+    ["Pause", "P or Escape"],
+    ["Phone or tablet", "Buttons appear on the screen"],
+    ["Game controller", "Plug it in and play. For one Joy-Con, look in Options"]
+  ],
+  "tags": ["Platform", "Retro", "Spooky"],
+  "date": "2026-12-24"
+}
